@@ -1,0 +1,13 @@
+{
+  "name": "kingfisher-push-relay",
+  "version": "0.1.0",
+  "description": "Kingfisher push relay: content-free APNs and FCM delivery for Kingfisher servers, as a Cloudflare Worker.",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "LanteaCorp, a Lantea LLC company",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,10 @@
+.venv/
+preview/
+Fonts/Outfit/
+__pycache__/
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars*
+*.pem
+*.p8

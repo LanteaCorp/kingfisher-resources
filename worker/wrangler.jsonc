@@ -1,0 +1,49 @@
+{
+  "name": "kingfisher-push-relay",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "push.lanteacorp.com", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "DEPLOYMENT", "class_name": "DeploymentDO" },
+      { "name": "PROVIDER_TOKENS", "class_name": "ProviderTokensDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DeploymentDO", "ProviderTokensDO"] }
+  ],
+  "ratelimits": [
+    {
+      "name": "REGISTER_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "DEPLOYMENT_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 600, "period": 60 }
+    },
+    {
+      "name": "DEVICE_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ],
+  "vars": {
+    "CAPABILITY_ISSUER": "https://push.lanteacorp.com",
+    "CAPABILITY_AUDIENCE": "kingfisher-push-relay",
+    "CAPABILITY_SIGNING_KEY_ID": "k1",
+    "CAPABILITY_TTL_SECONDS": "2592000",
+    "CAPABILITY_RENEW_GRACE_SECONDS": "604800",
+    "APNS_TOPICS": "com.lanteacorp.kingfisher",
+    "APNS_PRODUCTION_URL": "https://api.push.apple.com",
+    "APNS_SANDBOX_URL": "https://api.sandbox.push.apple.com",
+    "APNS_EXPIRATION_SECONDS": "86400",
+    "FCM_PROJECT_ID": "",
+    "FCM_SEND_URL": "",
+    "FCM_TOKEN_URL": "https://oauth2.googleapis.com/token",
+    "FCM_TTL_SECONDS": "86400",
+    "IDEMPOTENCY_RETENTION_SECONDS": "86400"
+  }
+}
